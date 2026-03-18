@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StraitWatch
 
 StraitWatch is a desktop-first geopolitical intelligence dashboard focused on Iran, the Strait of Hormuz, energy markets, shipping flows, critical minerals, and related breaking news.
@@ -63,3 +64,6 @@ Keep the route layer unchanged and return the same Pydantic response models so t
 - Mock data includes degraded-source metadata to exercise UI states.
 - Refresh timestamps and source labels are exposed by the API and rendered in the UI.
 
+=======
+# Short-course-20260318
+>>>>>>> ff19ecebcd8679ae7146562bdf9b79c159802d0c
