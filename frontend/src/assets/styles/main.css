@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  color-scheme: dark;
+  --bg: #090b10;
+  --bg-elevated: rgba(18, 24, 34, 0.84);
+  --panel: rgba(13, 17, 25, 0.76);
+  --panel-strong: rgba(10, 14, 22, 0.94);
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #eef3ff;
+  --muted: #8f9aae;
+  --teal: #72e4d1;
+  --amber: #ffb066;
+  --rose: #ff7a90;
+  --blue: #78b8ff;
+}
+
+@theme {
+  --font-sans: "Space Grotesk", "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(120, 184, 255, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(255, 122, 144, 0.12), transparent 30%),
+    linear-gradient(180deg, #090b10 0%, #07090d 100%);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 18%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 120px
+    );
+  color: var(--text);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(17, 22, 32, 0.9), rgba(10, 13, 20, 0.88));
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+}
+
+.panel-glass {
+  background: linear-gradient(180deg, rgba(17, 22, 32, 0.72), rgba(10, 13, 20, 0.52));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.subtle-grid {
+  position: relative;
+}
+
+.subtle-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent);
+  pointer-events: none;
+}
+
+.ticker-track {
+  animation: ticker-scroll 28s linear infinite;
+  width: max-content;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.fade-rise {
+  animation: fade-rise 800ms ease both;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.maplibregl-ctrl-bottom-right,
+.maplibregl-ctrl-bottom-left {
+  display: none;
+}
+
